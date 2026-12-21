@@ -1,4 +1,4 @@
-# LaionVerse Shorts 🦁
+# LaionVerse Shorts 
 
 O processo completo que eu uso para fazer os Shorts animados do canal **[LaionVerse](https://www.youtube.com/@laionverse)**: roteiro, personagens, voz, legenda palavra por palavra, cenas 3D, música, render e checagem. Tudo como uma **skill** para o Claude.
 

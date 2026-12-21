@@ -13,5 +13,15 @@ fi
 echo "== fontes (Anton e Poppins, licença OFL)"
 case "$(uname -s)" in Darwin) FD="$HOME/Library/Fonts";; *) FD="$HOME/.local/share/fonts";; esac
 mkdir -p "$FD" && cp "$SK"/fonts/*.ttf "$FD"/ && (command -v fc-cache >/dev/null && fc-cache -f >/dev/null || true)
-command -v ffmpeg >/dev/null || echo "!! instale o ffmpeg (https://ffmpeg.org)"
+command -v ffmpeg >/dev/null || python3 -m pip install --quiet imageio-ffmpeg 2>/dev/null || echo "!! instale o ffmpeg (https://ffmpeg.org)"
+echo "== navegador (Chrome/Chromium)"
+CH="${CHROME:-}"
+for c in "$CH" /usr/bin/google-chrome /usr/bin/chromium /usr/bin/chromium-browser "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" $(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome 2>/dev/null); do
+  [ -n "$c" ] && [ -x "$c" ] && { CH="$c"; break; }; CH=""
+done
+if [ -z "$CH" ]; then
+  python3 -m pip install --quiet playwright 2>/dev/null || python3 -m pip install --quiet --break-system-packages playwright; python3 -m playwright install chromium >/dev/null 2>&1 || true
+  CH="$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome "$HOME"/Library/Caches/ms-playwright/chromium-*/chrome-mac*/Chromium.app/Contents/MacOS/Chromium 2>/dev/null | head -1)"
+fi
+[ -n "$CH" ] && echo "$CH" > "$SK/.chrome" && echo "   usando $CH" || echo "!! nenhum Chrome encontrado: instale o Google Chrome"
 echo "PRONTO. Crie um vídeo com:  sh $SK/new_project.sh ~/videos/meu_primeiro_video"

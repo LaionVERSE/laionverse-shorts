@@ -1,6 +1,6 @@
 ---
 name: laionverse-shorts
-description: Faz Shorts animados verticais (personagens desenhados num mundo 3D cartoon, legenda palavra por palavra, voz do ElevenLabs, música e efeitos) do roteiro até o mp4 pronto. Use para "faz um E se...", "condenaram o...", roteiro de Short animado, ou montar um vídeo a partir de um mp3 de narração.
+description: Faz Shorts animados verticais (personagens desenhados num mundo 3D cartoon, legenda palavra por palavra, voz do ElevenLabs, música e efeitos) do roteiro até o mp4 pronto. Use para "faz um roteiro de E se...", "monta as poses do meu personagem", "aqui o mp3, monta o vídeo" ou qualquer Short animado com personagens.
 ---
 
 # LaionVerse Shorts: do roteiro ao vídeo pronto
@@ -10,6 +10,12 @@ Esta skill é o processo completo do canal **LaionVerse** (@laionverse): um Shor
 Os personagens do canal (Theo, Kevin, Valentina, Laion) **não vêm junto**. Cada pessoa cria os seus (passo 2) e diz ao motor quem é quem em `cast.js`.
 
 O motor de desenho (`engine/`) é a versão leve do motor "Sen Yapardın 2.5D cartoon": ilumina e desenha a cena num navegador sem janela e grava os quadros.
+
+## Como a pessoa pede (e o que você faz)
+- **"Instala a skill" ou o primeiro uso:** rode `sh setup.sh` (uns minutos) e avise quando estiver pronto.
+- **"Esses são os rostos e as poses do meu personagem X, monta as poses":** salve os rostos como `x_<expressão>.png` e as poses como `raw_<pose>.png`, rode o passo 2 (`tools/poses.py`) e mande uma folha com algumas poses prontas para a pessoa aprovar. Se faltar alguma expressão ou pose, diga qual.
+- **"Me dá um roteiro de E se... / Condenaram o...":** entregue no formato do passo 1 e pergunte "O que você mudaria?".
+- **"Aqui o mp3, monta o vídeo":** faça os passos 4 a 10 sem parar no meio. Mande as fotos de teste só se algo precisar de decisão da pessoa.
 
 ## 0. Instalação (uma vez só)
 

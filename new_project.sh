@@ -11,13 +11,13 @@ cat head.js help2.js base.js trib.js props.js casa.js rua.js phone.js sets2.js g
 B
 cat > "$P/stills.sh" <<B
 # fotos de teste:  sh stills.sh "1.5,4,9.2" [colunas]   -> out/sheet.jpg
-cd "\$(dirname "\$0")"; D="\$(pwd)"; sh build.sh
+cd "\$(dirname "\$0")"; D="\$(pwd)"; sh build.sh; [ -f "$SK/.chrome" ] && export CHROME="\$(cat "$SK/.chrome")"
 node "$SK/engine/make.mjs" "\$D/scene.js" "\$D/out/s.png" --at "\$1" 2>&1 | grep -E "ERROR|error|done" | head -40
 python3 "$SK/tools/sheet.py" out \${2:-6}
 B
 cat > "$P/render.sh" <<B
 # vídeo inteiro: quadros + som + mp4 + checagem.  sh render.sh
-cd "\$(dirname "\$0")"; D="\$(pwd)"; sh build.sh; rm -rf frames; mkdir -p frames
+cd "\$(dirname "\$0")"; D="\$(pwd)"; sh build.sh; rm -rf frames; mkdir -p frames; [ -f "$SK/.chrome" ] && export CHROME="\$(cat "$SK/.chrome")"
 NF=\$(python3 -c "import json;print(int((json.load(open('dur.json'))+.1)*30))")
 FRAMES_DIR="\$D/frames" FROM=0 TO=\$NF node "$SK/engine/mk.mjs" "\$D/scene.js" "\$D/out/x.mp4" || exit 1
 sh "$SK/tools/encode.sh" "\${1:-video.mp4}"

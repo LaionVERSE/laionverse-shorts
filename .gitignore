@@ -3,3 +3,4 @@ models/sherpa-onnx-whisper-small/
 models/*.tar.bz2
 __pycache__/
 *.pyc
+.chrome

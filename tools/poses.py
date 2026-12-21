@@ -32,7 +32,7 @@ if not base:sys.exit('nenhum rosto em '+a.faces+' (esperado '+a.pre+'_feliz.png 
 for f in faces:   # os rostos de frente também vão para art/ (são as imagens base)
     cv2.imwrite(os.path.join(a.out,os.path.basename(f)),rgba(f))
 ref=[f for f in base if f.endswith('_feliz.png')] or base;pm[slot]=metrics(rgba(ref[0]))
-feat={os.path.basename(f)[len(a.pre)+1:-4]:features(f) for f in faces}
+feat={os.path.basename(f)[len(a.pre)+1:-4]:features(os.path.join(a.out,os.path.basename(f))) for f in faces}   # lê a versão já sem fundo
 for rp in sorted(glob.glob(os.path.join(a.raw,'raw_*.png'))):
     pose=os.path.basename(rp)[4:-4];im=rgba(rp)
     try:pm[slot+'_'+pose]=metrics(im)
